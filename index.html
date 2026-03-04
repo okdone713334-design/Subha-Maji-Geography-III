@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ভূগোল অধ্যায় সমূহ - SEMESTER III | SUBHA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* ভূগোলের জন্য ইউনিক ব্যাকগ্রাউন্ড - পৃথিবীর রঙ, সবুজ-নীল-বাদামি */
+            background: linear-gradient(145deg, #1B4D3E 0%, #2D6A4F 20%, #3B7A5E 40%, #5B8C7A 60%, #3B7A9E 80%, #2C5F7A 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', 'Arial Unicode MS', Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* ভূগোলের জন্য ইউনিক প্যাটার্ন - পৃথিবীর মানচিত্র ও কনট্যুর */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" opacity="0.1"><circle cx="150" cy="150" r="120" stroke="%23F0E68C" fill="none" stroke-width="1.5"/><path d="M80 100 Q120 60 160 80 Q200 100 220 140 Q240 180 210 220 Q180 260 130 250 Q80 240 60 190 Q40 140 80 100" stroke="%23DAA520" fill="none" stroke-width="1.2"/><path d="M100 120 Q140 100 170 120 Q200 140 190 180 Q180 220 140 210 Q100 200 90 160 Q80 140 100 120" stroke="%23CD853F" fill="none" stroke-width="1"/><path d="M30 30 L270 270 M270 30 L30 270" stroke="%2396794F" stroke-width="0.6" opacity="0.2"/><text x="50" y="60" font-size="16" fill="%23F0E68C" opacity="0.3">🌍</text><text x="200" y="230" font-size="18" fill="%23CD853F" opacity="0.3">🌊</text><text x="220" y="80" font-size="14" fill="%23DAA520" opacity="0.3">⛰️</text></svg>');
+            background-repeat: repeat;
+            background-size: 300px 300px;
+            animation: floatingMap 120s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes floatingMap {
+            from { background-position: 0 0; }
+            to { background-position: 400px 400px; }
+        }
+
+        /* দ্বিতীয় লেয়ার - ল্যাটিটিউড-লংগিটিউড লাইন */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" opacity="0.06"><path d="M20 100 L180 100 M40 40 L40 160 M80 20 L80 180 M120 30 L120 170 M160 40 L160 160" stroke="%23F0E68C" stroke-width="0.8"/><path d="M30 30 Q80 50 120 40 Q160 30 170 70 Q180 110 140 140 Q100 170 60 160 Q20 150 30 100 Q40 60 30 30" stroke="%23DAA520" fill="none" stroke-width="1.5" opacity="0.4"/></svg>');
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            animation: floatingGrid 100s linear infinite reverse;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes floatingGrid {
+            from { background-position: 0 0; }
+            to { background-position: 300px 250px; }
+        }
+
+        /* ওনার বার - ভূগোল থিমে গ্লাসি ইফেক্ট */
+        .owner-bar {
+            background: rgba(27, 77, 62, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            width: 100%;
+            text-align: center;
+            padding: 12px 0;
+            font-weight: bold;
+            color: #F0E68C;
+            border-bottom: 2px solid rgba(218, 165, 32, 0.5);
+            letter-spacing: 2px;
+            font-size: 1.2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            font-family: 'Segoe UI', 'Arial Unicode MS', sans-serif;
+        }
+
+        .header {
+            margin-top: 30px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.6);
+            background: linear-gradient(45deg, #F0E68C, #DAA520, #E6B800, #7CFC00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .semester-badge {
+            background: linear-gradient(135deg, rgba(59, 122, 94, 0.5), rgba(43, 95, 122, 0.6));
+            backdrop-filter: blur(8px);
+            padding: 10px 25px;
+            border-radius: 50px;
+            color: #F0E68C;
+            font-weight: bold;
+            margin: 15px 0 25px 0;
+            border: 2px solid rgba(218, 165, 32, 0.5);
+            font-size: 1.4rem;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-title {
+            color: #F0E68C;
+            font-size: 1.8rem;
+            margin: 25px 0 15px 0;
+            text-align: left;
+            width: 100%;
+            max-width: 600px;
+            padding-left: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            border-left: 6px solid #DAA520;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .sub-section {
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .sub-title {
+            color: #E6B800;
+            font-size: 1.4rem;
+            margin: 15px 0 10px 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+        }
+
+        .list {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ভূগোল থিমে ব্লার বাটন */
+        .btn {
+            background: rgba(27, 77, 62, 0.5);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 2px solid rgba(218, 165, 32, 0.5);
+            color: #F5F5DC;
+            padding: 18px 25px;
+            width: 100%;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(144, 238, 144, 0.3), transparent);
+            transition: 0.6s;
+            z-index: 1;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            background: rgba(59, 122, 94, 0.7);
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border-color: #F0E68C;
+        }
+
+        .btn-icon {
+            font-size: 2.5rem;
+            min-width: 60px;
+            text-align: center;
+            filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.5));
+            transition: 0.3s;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn:hover .btn-icon {
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        .btn-content {
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #F5F5DC;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+            line-height: 1.4;
+        }
+
+        .btn-author {
+            font-size: 1rem;
+            color: #DAA520;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .btn-arrow {
+            font-size: 1.8rem;
+            color: #DAA520;
+            opacity: 0.8;
+            transition: 0.3s;
+            position: relative;
+            z-index: 2;
+            margin-left: 5px;
+        }
+
+        .btn:hover .btn-arrow {
+            opacity: 1;
+            transform: translateX(8px);
+            color: #F0E68C;
+        }
+
+        /* ভূগোল থিমের ফ্লোটিং এলিমেন্টস - পৃথিবীর প্রতীক */
+        .floating-element {
+            position: fixed;
+            font-size: 2.5rem;
+            opacity: 0.15;
+            z-index: 1;
+            pointer-events: none;
+            animation: floatGeography 15s ease-in-out infinite;
+        }
+
+        @keyframes floatGeography {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(10deg); }
+        }
+
+        .element-1 { top: 15%; left: 3%; animation-delay: 0s; }  /* পৃথিবী */
+        .element-2 { top: 25%; right: 5%; animation-delay: 3s; } /* পাহাড় */
+        .element-3 { bottom: 20%; left: 5%; animation-delay: 5s; } /* নদী */
+        .element-4 { bottom: 30%; right: 3%; animation-delay: 2s; } /* শহর */
+
+        .footer-note {
+            color: #F0E68C;
+            font-size: 1rem;
+            margin-top: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            background: rgba(27, 77, 62, 0.5);
+            backdrop-filter: blur(5px);
+            padding: 10px 35px;
+            border-radius: 50px;
+            border: 2px solid rgba(218, 165, 32, 0.4);
+            position: relative;
+            z-index: 10;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ভূগোল থিমের ফ্লোটিং এলিমেন্টস -->
+    <div class="floating-element element-1">🌍</div> <!-- পৃথিবী -->
+    <div class="floating-element element-2">⛰️</div> <!-- পাহাড় -->
+    <div class="floating-element element-3">🌊</div> <!-- নদী/সমুদ্র -->
+    <div class="floating-element element-4">🏙️</div> <!-- শহর -->
+
+    <div class="owner-bar">
+        Owner - Subha Maji
+    </div>
+
+    <div class="header">
+        <h1>📚 ভূগোল অধ্যায় সমূহ</h1>
+    </div>
+
+    <div class="semester-badge">🎓 SEMESTER - III</div>
+
+    <!-- ক) প্রাকৃতিক ভূগোলের মৌলিক বিষয়সমূহ -->
+    <div class="section-title">🌲 প্রাকৃতিক ভূগোলের মৌলিক বিষয়সমূহ</div>
+    
+    <div class="list">
+        <a href="#" class="btn">
+            <span class="btn-icon">🗺️</span>
+            <span class="btn-content">
+                <span class="btn-title">ভূসংস্থান</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+
+        <a href="#" class="btn">
+            <span class="btn-icon">🏔️</span>
+            <span class="btn-content">
+                <span class="btn-title">ভূমিরূপ গঠনকারী প্রক্রিয়া বা ভূ-গাঠনিক প্রক্রিয়া</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+
+        <a href="#" class="btn">
+            <span class="btn-icon">☁️</span>
+            <span class="btn-content">
+                <span class="btn-title">জলবায়ু</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+
+        <a href="#" class="btn">
+            <span class="btn-icon">🌊</span>
+            <span class="btn-content">
+                <span class="btn-title">বারিমণ্ডল</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+
+        <a href="#" class="btn">
+            <span class="btn-icon">🌿</span>
+            <span class="btn-content">
+                <span class="btn-title">জীবমণ্ডল</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+    </div>
+
+    <!-- খ) মানবীয় ভূগোলের মৌলিক বিষয়সমূহ -->
+    <div class="section-title">👥 মানবীয় ভূগোলের মৌলিক বিষয়সমূহ</div>
+    
+    <div class="list">
+        <a href="#" class="btn">
+            <span class="btn-icon">👨‍👩‍👧‍👦</span>
+            <span class="btn-content">
+                <span class="btn-title">জনসংখ্যা</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+
+        <a href="#" class="btn">
+            <span class="btn-icon">🏘️</span>
+            <span class="btn-content">
+                <span class="btn-title">জনবসতি</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+    </div>
+
+    <!-- গ) ভারতের ভূগোল -->
+    <div class="section-title">🇮🇳 ভারতের ভূগোল</div>
+    
+    <div class="list">
+        <a href="#" class="btn">
+            <span class="btn-icon">📊</span>
+            <span class="btn-content">
+                <span class="btn-title">ভারতের জনসংখ্যা</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+
+        <a href="#" class="btn">
+            <span class="btn-icon">💧</span>
+            <span class="btn-content">
+                <span class="btn-title">জলসম্পদ</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+
+        <a href="#" class="btn">
+            <span class="btn-icon">⛏️</span>
+            <span class="btn-content">
+                <span class="btn-title">খনিজ ও শক্তিসম্পদ</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+
+        <a href="#" class="btn">
+            <span class="btn-icon">🌾</span>
+            <span class="btn-content">
+                <span class="btn-title">কৃষিকাজ</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+
+        <a href="#" class="btn">
+            <span class="btn-icon">🚆</span>
+            <span class="btn-content">
+                <span class="btn-title">পরিবহন ও যোগাযোগ ব্যবস্থা</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+
+        <a href="#" class="btn">
+            <span class="btn-icon">💰</span>
+            <span class="btn-content">
+                <span class="btn-title">বাণিজ্য ও অর্থনীতি</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+    </div>
+
+    <div class="footer-note">
+        শুভ মাজি আপনাদের জন্য এটি তৈরি করেছেন
+    </div>
+
+</body>
+</html>
